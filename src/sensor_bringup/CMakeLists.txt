@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(sensor_bringup NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config rviz DESTINATION share/${PROJECT_NAME}
+  PATTERN "__pycache__" EXCLUDE)
+ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env/fastdds.dsv")
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(sensor_config test/test_config.py)
+endif()
+ament_package()

@@ -1,0 +1,8 @@
+{
+  "names": {
+    "hesai_ros_driver": {"cmake-args": ["-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]},
+    "realsense2_camera_msgs": {"cmake-args": ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]},
+    "realsense2_camera": {"cmake-args": ["-DCMAKE_CXX_STANDARD=17", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", "-DCMAKE_PREFIX_PATH=/opt/librealsense-2.56.3", "-DBUILD_TESTING=OFF"]},
+    "realsense2_description": {"cmake-args": ["-DCMAKE_POLICY_VERSION_MINIMUM=3.5"]}
+  }
+}

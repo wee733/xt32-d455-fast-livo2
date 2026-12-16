@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sensor_health</name>
+  <version>0.1.0</version>
+  <description>Bounded ROS 2 live data checks for the XT32 and D455.</description>
+  <maintainer email="85959727+wee733@users.noreply.github.com">wee733</maintainer>
+  <license>GPL-2.0-only</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>hesai_ros_driver</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

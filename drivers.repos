@@ -1,0 +1,13 @@
+repositories:
+  hesai:
+    type: git
+    url: https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0.git
+    version: 3d54078a3d770004ef30ec2cacc26673f4172b22
+  realsense-ros:
+    type: git
+    url: https://github.com/realsenseai/realsense-ros.git
+    version: d7b549d324f31906cfc7da29d0db88ec32487f16
+  vikit:
+    type: git
+    url: https://github.com/inkccc/fast_livo2_ros2.git
+    version: 5e81a902faec68a4bd87f4d5ca366d3df814cda7

@@ -1,0 +1,97 @@
+/**:
+  ros__parameters:
+    common:
+      img_topic: /camera/camera/color/image_raw
+      camera_info_topic: /camera/camera/color/camera_info
+      lid_topic: /lidar_points
+      imu_topic: /camera/camera/imu
+      img_en: 1
+      lidar_en: 1
+      image_stride: 3
+      ros_driver_bug_fix: false
+    time_offset:
+      # Unverified initial value. Subtracted once from IMU stamps, seconds.
+      imu_time_offset: 0.00554058
+      img_time_offset: 0.0
+      exposure_time_init: 0.0
+    preprocess:
+      lidar_type: 5
+      scan_line: 32
+      scan_rate: 10
+      feature_extract_enabled: false
+      point_filter_num: 5
+      filter_size_surf: 0.08
+      blind: 0.45
+    vio:
+      enabled: true
+      grid_size: 20
+      max_iterations: 5
+      outlier_threshold: 1000
+      img_point_cov: 900
+      patch_size: 8
+      patch_pyrimid_level: 3
+      normal_en: true
+      raycast_en: false
+      inverse_composition_en: false
+      exposure_estimate_en: true
+      inv_expo_cov: 0.1
+    imu:
+      imu_en: true
+      imu_int_frame: 300
+      acc_cov: 0.1
+      gyr_cov: 0.003
+    lio:
+      min_iterations: 5
+      dept_err: 0.02
+      beam_err: 0.05
+      min_eigen_value: 0.0025
+      voxel_size: 0.5
+      max_layer: 2
+      max_points_num: 50
+      layer_init_num: [5, 5, 5, 5, 5]
+    local_map:
+      map_sliding_en: true
+      half_map_size: 60
+      sliding_thresh: 8.0
+    uav:
+      gravity_align_en: true
+      imu_rate_odom: false
+    publish:
+      dense_map_en: true
+      pub_effect_point_en: false
+      pub_plane_en: false
+      pub_scan_num: 1
+      blind_rgb_points: 0.0
+    pcd_save:
+      pcd_save_en: false
+      colmap_output_en: false
+    # Static multi-view initial transform, row-major, metres.
+    extrin_calib:
+      Rcl:
+      - -0.9999969098880737
+      - -0.0020200663858360103
+      - 0.0014489810557253408
+      - -0.001458302233847077
+      - 0.004620481655683029
+      - -0.9999882621830437
+      - 0.002013347684279123
+      - -0.9999872851596993
+      - -0.004623413245200253
+      Pcl:
+      - -0.042559836504276534
+      - -0.08574880270853348
+      - -0.03669281938026902
+      extrinsic_R:
+      - -0.9999848933224057
+      - 0.0015077286959641004
+      - 0.005285818873661293
+      - -0.005274043457645912
+      - 0.007709920377103592
+      - -0.9999563698449017
+      - -0.0015484161561667726
+      - -0.999969141464858
+      - -0.00770185207916186
+      extrinsic_T:
+      - -0.01310959925173463
+      - -0.07846803094207347
+      - -0.021427811332159503

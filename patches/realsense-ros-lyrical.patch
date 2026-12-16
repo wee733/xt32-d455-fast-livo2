@@ -1,0 +1,97 @@
+diff --git a/realsense2_camera/CMakeLists.txt b/realsense2_camera/CMakeLists.txt
+index 9532ce5..86570b2 100644
+--- a/realsense2_camera/CMakeLists.txt
++++ b/realsense2_camera/CMakeLists.txt
+@@ -173,6 +173,9 @@ elseif("$ENV{ROS_DISTRO}" STREQUAL "rolling")
+   message(STATUS "Build for ROS2 Rolling")
+   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DROLLING")
+   set(SOURCES "${SOURCES}" src/ros_param_backend.cpp)
++elseif("$ENV{ROS_DISTRO}" STREQUAL "lyrical")
++  message(STATUS "Build for ROS2 Lyrical")
++  set(SOURCES "${SOURCES}" src/ros_param_backend.cpp)
+ elseif("$ENV{ROS_DISTRO}" STREQUAL "jazzy")
+   message(STATUS "Build for ROS2 Jazzy")
+   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DJAZZY")
+@@ -240,29 +243,12 @@ target_link_libraries(${PROJECT_NAME}
+     ${link_libraries}
+ )
+ 
+-set(dependencies
+-  cv_bridge
+-  image_transport
+-  rclcpp
+-  rclcpp_components
+-  realsense2_camera_msgs
+-  std_srvs
+-  std_msgs
+-  sensor_msgs
+-  nav_msgs
+-  tf2
+-  tf2_ros
+-  diagnostic_updater
+-)
+-
+-if (BUILD_ACCELERATE_GPU_WITH_GLSL)
+-  list(APPEND dependencies realsense2-gl)
+-else()
+-  list(APPEND dependencies realsense2)
+-endif()
+-
+-ament_target_dependencies(${PROJECT_NAME}
+-  ${dependencies}
++target_link_libraries(${PROJECT_NAME}
++  cv_bridge::cv_bridge image_transport::image_transport
++  rclcpp::rclcpp rclcpp_components::component
++  ${realsense2_camera_msgs_TARGETS} ${std_srvs_TARGETS} ${std_msgs_TARGETS}
++  ${sensor_msgs_TARGETS} ${nav_msgs_TARGETS}
++  tf2::tf2 tf2_ros::tf2_ros diagnostic_updater::diagnostic_updater
+ )
+ 
+ rclcpp_components_register_node(${PROJECT_NAME}
+diff --git a/realsense2_camera/include/base_realsense_node.h b/realsense2_camera/include/base_realsense_node.h
+index e6b4287..2ffc22f 100755
+--- a/realsense2_camera/include/base_realsense_node.h
++++ b/realsense2_camera/include/base_realsense_node.h
+@@ -45,9 +45,9 @@
+ #include <sensor_msgs/msg/image.hpp>
+ #include <sensor_msgs/msg/imu.hpp>
+ 
+-#include <tf2/LinearMath/Quaternion.h>
+-#include <tf2_ros/transform_broadcaster.h>
+-#include <tf2_ros/static_transform_broadcaster.h>
++#include <tf2/LinearMath/Quaternion.hpp>
++#include <tf2_ros/transform_broadcaster.hpp>
++#include <tf2_ros/static_transform_broadcaster.hpp>
+ #include <eigen3/Eigen/Geometry>
+ #include <condition_variable>
+ 
+diff --git a/realsense2_camera/src/sensor_params.cpp b/realsense2_camera/src/sensor_params.cpp
+index c347a1d..3f519f7 100644
+--- a/realsense2_camera/src/sensor_params.cpp
++++ b/realsense2_camera/src/sensor_params.cpp
+@@ -136,13 +136,6 @@ rcl_interfaces::msg::ParameterDescriptor SensorParams::get_parameter_descriptor(
+     }
+     else // T is bool or int
+     {
+-        // set option range values (integers) (suitable for boolean ranges also: [0,1])
+-        rcl_interfaces::msg::IntegerRange range;
+-        range.from_value = static_cast<int64_t>(option_range.min);
+-        range.to_value = static_cast<int64_t>(option_range.max);
+-        range.step = static_cast<uint64_t>(option_range.step);
+-        parameter_descriptor.integer_range.push_back(range);
+-
+         if (std::is_same<T, bool>::value) 
+         {
+             parameter_descriptor.type = rclcpp::PARAMETER_BOOL;
+@@ -155,6 +148,11 @@ rcl_interfaces::msg::ParameterDescriptor SensorParams::get_parameter_descriptor(
+         else
+         {
+             parameter_descriptor.type = rclcpp::PARAMETER_INTEGER;
++            rcl_interfaces::msg::IntegerRange range;
++            range.from_value = static_cast<int64_t>(option_range.min);
++            range.to_value = static_cast<int64_t>(option_range.max);
++            range.step = static_cast<uint64_t>(option_range.step);
++            parameter_descriptor.integer_range.push_back(range);
+ 
+             // add the default value of this option to the description stream
+             description_stream << "Default value: " << static_cast<int64_t>(option_range.def);

@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+workspace="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$HOME/.rviz2"
+args=(--rm -i --network host --ipc host --user "$(id -u):$(id -g)"
+      -v "$workspace:/home/ubuntu/ros2_ws" -w /home/ubuntu/ros2_ws
+      -v "$HOME/.rviz2:/home/ubuntu/.rviz2"
+      -e HOME=/home/ubuntu -e USER=ubuntu -e ROS_DOMAIN_ID -e ROS_AUTOMATIC_DISCOVERY_RANGE)
+if [[ -t 0 && -t 1 ]]; then args+=(-t); fi
+if [[ -n "${DISPLAY:-}" ]]; then
+    auth="${XAUTHORITY:-/run/user/$(id -u)/gdm/Xauthority}"
+    test -r "$auth" || { echo "X11 authorization file missing: $auth" >&2; exit 1; }
+    args+=(-e DISPLAY -e XAUTHORITY=/tmp/ros.xauth -v "$auth:/tmp/ros.xauth:ro"
+           -v /tmp/.X11-unix:/tmp/.X11-unix:ro --hostname "$(hostname)" --runtime=nvidia
+           --group-add video --group-add "$(getent group render | cut -d: -f3)"
+           -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=all)
+fi
+if [[ $# == 0 ]]; then set -- bash; fi
+# Only pass RealSense D455 USB nodes. USB device numbers change on reconnect.
+for device in /sys/bus/usb/devices/*; do
+    if [[ -f "$device/idVendor" && $(<"$device/idVendor") == 8086 && $(<"$device/idProduct") == 0b5c ]]; then
+        printf -v usb '/dev/bus/usb/%03d/%03d' "$(<"$device/busnum")" "$(<"$device/devnum")"
+        args+=(--device "$usb:$usb:rw")
+    fi
+done
+exec sudo docker run "${args[@]}" xt32-d455:lyrical bash -ec 'if [[ "$1" != colcon && -f install/local_setup.bash ]]; then source install/local_setup.bash; fi; exec "$@"' overlay "$@"

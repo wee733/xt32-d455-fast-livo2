@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sensor_bringup</name>
+  <version>0.1.0</version>
+  <description>Bringup and RViz configuration for the PandarXT-32 and RealSense D455.</description>
+  <maintainer email="85959727+wee733@users.noreply.github.com">wee733</maintainer>
+  <license>GPL-2.0-only</license>
+  <license file="config/HESAI_LICENSE">BSD-3-Clause</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>hesai_ros_driver</exec_depend>
+  <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>rviz_default_plugins</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
